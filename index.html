@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regina Cortes | Portafolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-1: #fff7fb;
+            --bg-2: #f5f3ff;
+            --accent-1: #f9a8d4;
+            --accent-2: #99f6e4;
+            --accent-3: #c4b5fd;
+            --text-main: #4b2e58;
+            --text-soft: #7c6b8a;
+            --card-bg: rgba(255, 255, 255, 0.72);
+            --card-border: rgba(236, 196, 232, 0.9);
+            --shadow: 0 16px 35px rgba(236, 157, 198, 0.28);
+            --header-bg: rgba(255, 247, 251, 0.85);
+            --radius-lg: 2rem;
+            --radius-md: 1.15rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Nunito", "Segoe UI", Roboto, Arial, sans-serif;
+            color: var(--text-main);
+
+            background-image: url("_.webp");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            z-index: 100;
+            padding: 0.5rem 1rem;
+            background: #fff;
+            color: var(--text-main);
+            border-radius: 0.5rem;
+        }
+
+        .skip-link:focus {
+            left: 1rem;
+            top: 1rem;
+        }
+
+        .aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(80px);
+            opacity: 0.5;
+        }
+
+        .aurora::before,
+        .aurora::after {
+            content: "";
+            position: absolute;
+            width: 35rem;
+            height: 35rem;
+            border-radius: 999px;
+            animation: float 13s ease-in-out infinite;
+        }
+
+        .aurora::before {
+            background: var(--accent-1);
+            top: -10rem;
+            left: -6rem;
+        }
+
+        .aurora::after {
+            background: var(--accent-3);
+            right: -8rem;
+            bottom: -12rem;
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -30px) scale(1.1); }
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 0 auto;
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(236, 196, 232, 0.6);
+        }
+
+        .site-header .inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.85rem 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+        }
+
+        .logo span {
+            background: linear-gradient(100deg, #fb7185, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-main {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-main a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 0.45rem 0.75rem;
+            border-radius: 999px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-main a:hover {
+            color: #be185d;
+            background: rgba(254, 242, 248, 0.95);
+        }
+
+        .nav-email {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: #7e22ce;
+            padding: 0.45rem 0.85rem;
+            border: 1px solid rgba(196, 181, 253, 0.9);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        .nav-email:hover {
+            box-shadow: 0 6px 16px rgba(244, 114, 182, 0.2);
+        }
+
+        .hero {
+            padding: clamp(2rem, 6vw, 4rem) 0 2.5rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            gap: 2rem;
+            align-items: center;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+            }
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(252, 231, 243, 0.55));
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kawaii-sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 1.45rem;
+            opacity: 0.85;
+            animation: bob 4s ease-in-out infinite;
+        }
+
+        .sparkle.s1 { top: 10%; right: 10%; animation-delay: -0.7s; }
+        .sparkle.s2 { top: 24%; left: 6%; animation-delay: -1.8s; }
+        .sparkle.s3 { bottom: 14%; right: 14%; animation-delay: -2.8s; }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero-card::before {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(120deg, transparent 20%, rgba(244, 114, 182, 0.22), transparent 80%);
+            transform: translateX(-100%);
+            animation: shine 7s linear infinite;
+        }
+
+        @keyframes shine {
+            to { transform: translateX(100%); }
+        }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #be185d;
+            font-weight: 800;
+            margin-bottom: 0.65rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 0.35rem 0.8rem;
+            border: 1px solid rgba(236, 72, 153, 0.35);
+            border-radius: 999px;
+            color: #be185d;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: rgba(254, 242, 248, 0.92);
+            position: relative;
+            z-index: 3;
+        }
+
+        h1 {
+            font-size: clamp(2.15rem, 5.5vw, 3.35rem);
+            line-height: 1.08;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #fb7185, #c084fc, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .lead {
+            max-width: 52ch;
+            color: var(--text-soft);
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            line-height: 1.75;
+            margin-bottom: 1.65rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 3;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text-main);
+            padding: 0.78rem 1.35rem;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(216, 180, 254, 0.85);
+            background: rgba(255, 255, 255, 0.78);
+            font-weight: 700;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(244, 114, 182, 0.22);
+        }
+
+        .btn.primary {
+            background: linear-gradient(120deg, #f9a8d4, #c4b5fd);
+            border: none;
+            color: #5f2d86;
+        }
+
+        .hero-visual {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(224, 231, 255, 0.45));
+            box-shadow: var(--shadow);
+            padding: clamp(1.25rem, 3vw, 2rem);
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-visual::after {
+            content: "♡";
+            position: absolute;
+            right: 1rem;
+            bottom: 0.75rem;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            color: #ec4899;
+        }
+
+        .hero-visual p {
+            color: var(--text-soft);
+            line-height: 1.65;
+            font-size: 0.98rem;
+        }
+
+        .hero-visual strong {
+            color: var(--text-main);
+        }
+
+        .section {
+            padding: clamp(2rem, 5vw, 3.25rem) 0;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #a855b8;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section h2 {
+            font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section p.section-intro,
+        .section .prose {
+            color: var(--text-soft);
+            line-height: 1.75;
+            font-size: 1.02rem;
+            max-width: 65ch;
+        }
+
+        .section .prose + .prose {
+            margin-top: 1rem;
+        }
+
+        .band {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.65);
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            box-shadow: 0 12px 30px rgba(192, 132, 252, 0.12);
+        }
+
+        .band-grid {
+            display: grid;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (min-width: 800px) {
+            .band-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .band h2 {
+            margin-bottom: 0.75rem;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 1.25rem;
+        }
+
+        .grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-md);
+            padding: 1.1rem 1.15rem;
+            backdrop-filter: blur(8px);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(244, 114, 182, 0.55);
+        }
+
+        .card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3::before {
+            content: "✿ ";
+            color: #ec4899;
+        }
+
+        .card p {
+            color: var(--text-soft);
+            line-height: 1.6;
+            font-size: 0.96rem;
+            flex: 1;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.85rem;
+        }
+
+        .chip {
+            font-size: 0.78rem;
+            color: #7e22ce;
+            border: 1px solid rgba(196, 181, 253, 0.9);
+            background: rgba(250, 245, 255, 0.95);
+            border-radius: 999px;
+            padding: 0.2rem 0.58rem;
+        }
+
+        .card-link {
+            margin-top: 1rem;
+            font-weight: 800;
+            font-size: 0.88rem;
+            color: #be185d;
+            text-decoration: none;
+            align-self: flex-start;
+        }
+
+        .card-link:hover {
+            text-decoration: underline;
+        }
+
+        .newsletter {
+            border-radius: var(--radius-lg);
+            border: 1px dashed rgba(236, 72, 153, 0.45);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(252, 231, 243, 0.4));
+            padding: clamp(1.5rem, 4vw, 2.25rem);
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            margin-bottom: 0.65rem;
+        }
+
+        .newsletter p {
+            color: var(--text-soft);
+            max-width: 48ch;
+            margin: 0 auto 1.25rem;
+            line-height: 1.65;
+        }
+
+        .site-footer {
+            padding: 2rem 0 2.5rem;
+            border-top: 1px solid rgba(236, 196, 232, 0.55);
+            margin-top: 1rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+            justify-content: center;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #9d7aac;
+            font-size: 0.88rem;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #be185d;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            color: #9d7aac;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 700px) {
+            .sparkle {
+                font-size: 1.15rem;
+            }
+
+            .nav-email {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .historia {
+            background-image: url("_ (1).jpeg");
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 0;
+        }
+
+        .proyectos {
+            background-image: url("_ 2.webp");
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 0;
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <div class="container inner">
+            <a class="logo" href="#">Regina <span>Cortes</span></a>
+            <nav aria-label="Principal">
+                <ul class="nav-main">
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#certificaciones">Certificaciones</a></li>
+                    <li><a href="#historia">Historia</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            <a class="nav-email" href="mailto:rcortesv@itam.mx">Email</a>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="hero">
+            <div class="container hero-grid">
+                <article class="hero-card">
+                    <div class="kawaii-sparkles" aria-hidden="true">
+                        <span class="sparkle s1">★</span>
+                        <span class="sparkle s2">♡</span>
+                        <span class="sparkle s3">✦</span>
+                    </div>
+                    <p class="eyebrow">Estudiante · datos · código</p>
+                    <span class="tag">Bienvenida a mi mundo digital ✨</span>
+                    <h1>Hola, soy <span class="gradient-text">Regina</span>.</h1>
+                    <p class="lead">
+                        Bienvenida a un rincón donde convergen curiosidad, análisis y creatividad.
+                        Exploro datos y tecnología con un lenguaje claro y amable, como si fuera un diario visual kawaii.
+                    </p>
+                    <div class="actions">
+                        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+                        <a class="btn" href="#historia">Conocer mi historia</a>
+                    </div>
+                </article>
+
+                <aside class="hero-visual" aria-label="Resumen">
+                    <p>
+                        <strong>Datos impactantes.</strong> Me interesa que los números cuenten historias:
+                        visualizaciones que inviten a entender, no solo a mirar.
+                    </p>
+                    <p>
+                        <strong>Seguridad con ética.</strong> Practico buenas prácticas y aprendo cada día
+                        para construir cosas útiles y responsables.
+                    </p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="universo-title">
+            <div class="container band">
+                <div class="band-grid">
+                    <div>
+                        <p class="section-label" id="universo-title">Únete a este universo</p>
+                        <h2>Que nuestras historias se entrelacen ✿</h2>
+                        <p class="section-intro" style="margin-top: 0.75rem;">
+                            Este sitio es mi espacio para compartir experimentos, aprendizajes y proyectos.
+                            Si te gusta mezclar rigor con dulzura y datos con calidez, aquí hay sitio para ti.
+                        </p>
+                    </div>
+                    <div>
+                        <p class="section-intro">
+                            Puedes saltar directo a lo que más te interese: proyectos recientes, un poco de mi trayectoria
+                            o la forma más fácil de escribirme.
+                        </p>
+                        <div class="cta-row">
+                            <a class="btn primary" href="#proyectos">Proyectos</a>
+                            <a class="btn" href="#certificaciones">Certificaciones</a>
+                            <a class="btn" href="#historia">Historia</a>
+                            <a class="btn" href="#contacto">Contacto</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="historia" aria-labelledby="historia-title">
+            <div class="container">
+                <p class="section-label">Un poco de mi historia</p>
+                <h2 id="historia-title">Cómo empezó todo</h2>
+                <p class="prose">
+                    Siempre fui curiosa: me gusta entender cómo funcionan las cosas de punta a punta, no solo la superficie.
+                    Eso me llevó al mundo del desarrollo, el análisis de datos y la seguridad informática vista con sentido ético.
+                </p>
+                <p class="prose">
+                    Hoy me enfoco en crear soluciones claras: experiencias sencillas para quien las usa y bases sólidas
+                    para quien las mantiene. Este portafolio es mi forma de mostrar ese camino con colores suaves y honestidad.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="proyectos" aria-labelledby="proyectos-title">
+            <div class="container">
+                <p class="section-label">Nuevo en el portafolio</p>
+                <h2 id="proyectos-title">Proyectos recientes</h2>
+                <p class="section-intro" style="margin-bottom: 1.25rem;">
+                    Tres piezas que representan cómo trabajo: datos, narrativa y práctica técnica.
+                </p>
+                <div class="grid">
+                    <article class="card">
+                        <h3>API de análisis de ventas</h3>
+                        <p>Backend para identificar patrones de compra y apoyar decisiones de inventario.</p>
+                        <div class="chips">
+                            <span class="chip">Python</span>
+                            <span class="chip">FastAPI</span>
+                            <span class="chip">Data</span>
+                        </div>
+                        <a class="card-link" href="#contacto">Saber más →</a>
+                    </article>
+                    <article class="card">
+                        <h3>Dashboard de Analisis de la trata de personas en México</h3>
+                        <p>Visualizaciones para comunicar hallazgos estadísticos con claridad y sensibilidad.</p>
+                        <div class="chips">
+                            <span class="chip">R</span>
+                            <span class="chip">Visualización</span>
+                            <span class="chip">Storytelling</span>
+                        </div>
+                        <a class="card-link" href="#contacto">Saber más →</a>
+                    </article>
+                    <article class="card">
+                        <h3>Laboratorio de seguridad</h3>
+                        <p>Pruebas y scripts para practicar hardening, auditoría y buenas prácticas.</p>
+                        <div class="chips">
+                            <span class="chip">Linux</span>
+                            <span class="chip">Automation</span>
+                            <span class="chip">Security</span>
+                        </div>
+                        <a class="card-link" href="#contacto">Saber más →</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="certificaciones" aria-labelledby="certificaciones-title">
+            <div class="container">
+                <p class="section-label">Certificaciones</p>
+                <h2 id="certificaciones-title">Evidencias en GitHub ✿</h2>
+                <p class="section-intro" style="margin-bottom: 1.25rem;">
+                    Da click y te llevo directo al directorio donde tengo mis certificaciones y evidencias.
+                </p>
+                <div class="grid">
+                    <article class="card">
+                        <h3>Ver en GitHub</h3>
+                        <p>
+                            Acceso directo: certificaciones, capturas y materiales en mi repositorio de trabajo.
+                        </p>
+                        <div class="chips">
+                            <span class="chip">GitHub</span>
+                            <span class="chip">Evidencia</span>
+                            <span class="chip">Certificados</span>
+                        </div>
+                        <a
+                            class="btn primary"
+                            href="https://github.com/reginacortes/FuentesDeDatos/tree/main/estudiantes/regina_cortes/certificaciones"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style="margin-top: 1rem; width: 100%;"
+                        >Abrir en GitHub</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="cierre-title">
+            <div class="container">
+                <p class="section-label">Antes de irte</p>
+                <h2 id="cierre-title">Palabras finales</h2>
+                <p class="section-intro" style="max-width: 70ch; margin-bottom: 1.5rem;">
+                    Mi trabajo es un itinerario visual y técnico: busca abrir conversaciones sobre datos, identidad digital
+                    y cómo usamos la tecnología con intención. Si algo aquí te inspira, me encantaría saberlo.
+                </p>
+                <div class="newsletter" id="contacto">
+                    <h2>¡Hablemos!</h2>
+                    <p>
+                        Escríbeme para colaborar, comentar un proyecto o saludar.
+                    </p>
+                    <div class="actions" style="justify-content: center;">
+                        <a class="btn primary" href="mailto:rcortesv@itam.mx">Enviar email</a>
+                        <a class="btn" href="https://linkedin.com/in/regina-cortes-0bb4a6235/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a class="btn" href="https://github.com/reginacortes" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <ul class="footer-links">
+                <li><a href="mailto:rcortesv@itam.mx">rcortesv@itam.mx</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#certificaciones">Certificaciones</a></li>
+                <li><a href="#historia">Historia</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <p class="copyright">Hecho con creatividad y café · Regina Cortes · 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
